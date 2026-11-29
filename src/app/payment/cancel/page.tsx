@@ -12,13 +12,11 @@ import {
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import SpinnerCustom from "@/app/loading";
+import { CopyIdButton } from "@/components/shared/copy-id-button";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useSingleRequest } from "@/hooks/requests/useRequests";
-import {
-  CopyIdButton,
-  ReceiptRow,
-} from "../_components/payment-receipt-details";
+import { ReceiptRow } from "../_components/payment-receipt-details";
 
 const labelClass = "text-xs font-bold text-slate-700";
 

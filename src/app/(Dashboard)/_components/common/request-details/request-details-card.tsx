@@ -8,7 +8,7 @@ import {
 } from "@/lib/requests/requests-helpers";
 import { cn, timeAgo } from "@/lib/utils";
 import type { RequestDetails, UserRole } from "@/types";
-import { RequestRowActions } from "../data-table/request-row-actions";
+import { TableRowActions } from "../data-table/table-row-actions";
 
 type StatusUi = {
   label: string;
@@ -114,7 +114,7 @@ export function RequestStatusCard({ request, userRole }: Props) {
       {(showActions || waitingForPayment) && (
         <div className="mt-4 space-y-2 border-t pt-4">
           {showActions && userRole && (
-            <RequestRowActions
+            <TableRowActions
               request={request}
               userRole={userRole}
               className="flex-wrap"

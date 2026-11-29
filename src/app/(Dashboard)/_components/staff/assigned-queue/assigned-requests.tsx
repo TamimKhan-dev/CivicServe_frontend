@@ -11,8 +11,8 @@ import {
   RequestRowsSkeleton,
 } from "../../citizen/overview/recent-requests-skeleton";
 import DataTable from "../../common/data-table/data-table";
-import { RequestRowActions } from "../../common/data-table/request-row-actions";
 import { EmptyState } from "../../common/data-table/table-empty-state";
+import { TableRowActions } from "../../common/data-table/table-row-actions";
 import {
   staffTableColumns,
   staffTableMobileRow,
@@ -96,7 +96,7 @@ export default function AssignedRequest() {
           mobile: <RequestListSkeleton count={PAGE_SIZE} />,
         }}
         renderActions={(r) => (
-          <RequestRowActions
+          <TableRowActions
             request={r}
             userRole="STAFF"
             detailsHref={`/staff/assigned-requests/${r.id}`}

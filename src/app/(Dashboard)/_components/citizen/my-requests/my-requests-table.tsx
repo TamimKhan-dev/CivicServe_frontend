@@ -5,8 +5,8 @@ import { useCategories } from "@/hooks/requests/useRequests";
 import { useUrlFilters } from "@/hooks/shared/useUrlFilters";
 import type { Category, RequestFilterValues } from "@/types";
 import DataTable from "../../common/data-table/data-table";
-import { RequestRowActions } from "../../common/data-table/request-row-actions";
 import { EmptyState } from "../../common/data-table/table-empty-state";
+import { TableRowActions } from "../../common/data-table/table-row-actions";
 import {
   RequestListSkeleton,
   RequestRowsSkeleton,
@@ -102,7 +102,7 @@ export default function CitizenMyRequestsTable() {
         emptyState={<EmptyState />}
         renderMobileRow={renderMobileRequest}
         renderActions={(r) => (
-          <RequestRowActions
+          <TableRowActions
             request={r}
             userRole="CITIZEN"
             detailsHref={`/citizen/my-requests/${r.id}`}

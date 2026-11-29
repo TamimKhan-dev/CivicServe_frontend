@@ -8,18 +8,17 @@ import { Button } from "@/components/ui/button";
 import { useCreatePayment } from "@/hooks/dashboard/citizen/useCitizenHooks";
 import { useUpdateRequestStatus } from "@/hooks/dashboard/staff/useStaffHooks";
 import { canAssignStaff, needsPayment } from "@/lib/requests/requests-helpers";
-import type { UserRole } from "@/types";
+import type { RequestDetails, UserRole } from "@/types";
 import { AssignStaffDialog } from "../../admin/all-requests/assign-staff-dialog";
-import type { RequestItem } from "./request-table-types";
 
 type Props = {
-  request: RequestItem;
+  request: RequestDetails;
   userRole: UserRole;
   detailsHref?: string;
   className?: string;
 };
 
-export function RequestRowActions({
+export function TableRowActions({
   request,
   userRole,
   detailsHref,

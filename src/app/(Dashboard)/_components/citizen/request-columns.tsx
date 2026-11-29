@@ -2,13 +2,13 @@ import { Split } from "lucide-react";
 import { CopyIdButton } from "@/components/shared/copy-id-button";
 import { formatDate } from "@/lib/formatters";
 import { isService } from "@/lib/requests/requests-helpers";
+import type { RequestDetails } from "@/types";
 import type { DataTableColumn } from "../common/data-table/data-table-types";
-import type { RequestItem } from "../common/data-table/request-table-types";
 import { TypeTag } from "../common/data-table/type-tag";
 import { PaymentBadge } from "./my-requests/payment-badge";
 import { StatusBadge } from "./overview/status-badge";
 
-export const requestColumns: DataTableColumn<RequestItem>[] = [
+export const requestColumns: DataTableColumn<RequestDetails>[] = [
   {
     id: "request",
     header: "Request",
@@ -53,7 +53,7 @@ export const requestColumns: DataTableColumn<RequestItem>[] = [
   },
 ];
 
-export const renderMobileRequest = (r: RequestItem) => (
+export const renderMobileRequest = (r: RequestDetails) => (
   <>
     <div className="flex items-start justify-between gap-3">
       <div className="flex min-w-0 items-center gap-3">

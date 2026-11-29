@@ -1,11 +1,11 @@
 import { MapPin, Split } from "lucide-react";
 import { CopyIdButton } from "@/components/shared/copy-id-button";
+import type { RequestDetails } from "@/types";
 import { StatusBadge } from "../citizen/overview/status-badge";
 import type { DataTableColumn } from "../common/data-table/data-table-types";
-import type { RequestItem } from "../common/data-table/request-table-types";
 import { TypeTag } from "../common/data-table/type-tag";
 
-export const staffTableColumns: DataTableColumn<RequestItem>[] = [
+export const staffTableColumns: DataTableColumn<RequestDetails>[] = [
   {
     id: "request",
     header: "Request",
@@ -55,7 +55,7 @@ export const staffTableColumns: DataTableColumn<RequestItem>[] = [
   },
 ];
 
-export const staffTableMobileRow = (r: RequestItem) => {
+export const staffTableMobileRow = (r: RequestDetails) => {
   return (
     <>
       <div className="flex items-start justify-between gap-3">
