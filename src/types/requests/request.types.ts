@@ -44,6 +44,9 @@ export type RequestPayment = {
   paidAt: string | null;
   createdAt: string;
   updatedAt: string;
+  request: {
+    service: { name: string; fee: string };
+  };
 };
 
 export type RequestDetails = {
