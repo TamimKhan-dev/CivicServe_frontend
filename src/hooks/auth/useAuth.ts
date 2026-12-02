@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import {
   getMe,
   logout,
+  refreshToken,
   registerUser,
   updateUserProfile,
   userLogin,
@@ -83,5 +84,11 @@ export function useUpdateProfile() {
       toast.success("Profile updated");
     },
     onError: (error) => toast.error(getErrorMessage(error)),
+  });
+}
+
+export function useRefreshToken() {
+  return useMutation({
+    mutationFn: refreshToken,
   });
 }

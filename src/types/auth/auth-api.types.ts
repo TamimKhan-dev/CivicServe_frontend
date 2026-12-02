@@ -1,3 +1,5 @@
+import type { ProfileData } from "./auth.types";
+
 export type UserLoginPayload = {
   email: string;
   password: string;
@@ -20,4 +22,10 @@ export type UpdateProfilePayload = {
   name?: string;
   phone?: string;
   image?: File;
+};
+
+export type GetMeResponse = {
+  success: boolean;
+  message: string;
+  data: ProfileData;
 };

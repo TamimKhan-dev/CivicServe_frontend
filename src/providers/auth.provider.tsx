@@ -11,6 +11,7 @@ import {
   useState,
 } from "react";
 import { useGetMe } from "@/hooks/auth/useAuth";
+import { setOnSessionExpired } from "@/lib/apiClient";
 import type { ProfileData } from "@/types";
 
 const FLAG_KEY = "civicserve:loggedIn";
@@ -57,6 +58,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch {}
     setHasFlag(true);
   }, []);
+
+  useEffect(() => {
+    setOnSessionExpired(clearSession);
+  }, [clearSession]);
 
   const user = hasFlag ? (data?.data ?? null) : null;
 

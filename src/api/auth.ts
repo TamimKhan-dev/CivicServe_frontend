@@ -1,5 +1,6 @@
 import apiClient from "@/lib/apiClient";
 import type {
+  GetMeResponse,
   OtpVerificationPayload,
   UpdateProfilePayload,
   UserLoginPayload,
@@ -27,10 +28,8 @@ export function verifyOtp(payload: OtpVerificationPayload) {
   );
 }
 
-export async function getMe() {
-  return await apiClient(
-    `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/v1/auth/get-me`,
-  );
+export async function getMe(): Promise<GetMeResponse> {
+  return apiClient<GetMeResponse>("/api/v1/auth/get-me");
 }
 
 export function logout() {
@@ -56,4 +55,8 @@ export function updateUserProfile({
     method: "PATCH",
     body: formData,
   });
+}
+
+export function refreshToken() {
+  return apiClient("/api/v1/auth/refresh-token", { method: "POST" });
 }
