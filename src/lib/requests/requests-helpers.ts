@@ -3,10 +3,7 @@ import type { RequestDetails, UserRole } from "@/types";
 export const isService = (r: RequestDetails) => r.type === "SERVICE_REQUEST";
 
 export const needsPayment = (r: RequestDetails) =>
-  isService(r) &&
-  r.status !== "REJECTED" &&
-  r.payment?.status !== "PAID" &&
-  r.payment?.status !== "REFUNDED";
+  isService(r) && r.payment?.status !== "PAID";
 
 export const canAssignStaff = (r: RequestDetails) =>
   r.status === "SUBMITTED" && (!isService(r) || r.payment?.status === "PAID");

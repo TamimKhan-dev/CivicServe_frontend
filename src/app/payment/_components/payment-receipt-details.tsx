@@ -4,6 +4,7 @@ import { CreditCard } from "lucide-react";
 import { CopyIdButton } from "@/components/shared/copy-id-button";
 import { formatDate } from "@/lib/formatters";
 import { cn } from "@/lib/utils";
+import type { RequestPayment } from "@/types";
 
 export type PaymentReceipt = {
   id: string;
@@ -58,7 +59,7 @@ export function ReceiptRow({
 export function PaymentReceiptDetails({
   receipt,
 }: {
-  receipt: PaymentReceipt;
+  receipt: RequestPayment;
 }) {
   const status = STATUS_STYLES[receipt.status];
 
@@ -111,7 +112,9 @@ export function PaymentReceiptDetails({
         </ReceiptRow>
 
         <ReceiptRow label="Timestamp">
-          <span className="font-medium">{formatDate(receipt.paidAt)}</span>
+          <span className="font-medium">
+            {formatDate(receipt.paidAt as string)}
+          </span>
         </ReceiptRow>
       </dl>
     </div>

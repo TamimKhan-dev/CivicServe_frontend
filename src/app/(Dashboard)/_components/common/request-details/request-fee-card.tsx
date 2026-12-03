@@ -1,4 +1,4 @@
-import { CheckCircle2, Clock, type LucideIcon, Undo2 } from "lucide-react";
+import { CheckCircle2, type LucideIcon } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { formatDate, formatMoney } from "@/lib/formatters";
 import { cn } from "@/lib/utils";
@@ -13,22 +13,10 @@ const LOOK = {
     label: "Paid in Full",
     icon: CheckCircle2,
   },
-  REFUNDED: {
-    box: "border-slate-200 bg-slate-50",
-    text: "text-slate-600",
-    label: "Refunded",
-    icon: Undo2,
-  },
-  UNPAID: {
-    box: "border-amber-200 bg-amber-50",
-    text: "text-amber-700",
-    label: "Payment Pending",
-    icon: Clock,
-  },
-  NOT_DUE: {
-    box: "border-slate-200 bg-slate-50",
-    text: "text-slate-600",
-    label: "No payment due",
+  PENDING: {
+    box: "border-blue-100 bg-blue-50/60",
+    text: "text-emerald-600",
+    label: "Paid in Full",
     icon: CheckCircle2,
   },
 } satisfies Record<string, Look>;
@@ -36,18 +24,11 @@ const LOOK = {
 type Props = { request: RequestDetails; userRole?: UserRole };
 
 function ServiceFee({ request, userRole }: Props) {
-  const { service, payment, status } = request;
+  const { service, payment } = request;
   const amount = payment?.amount ?? service?.fee ?? 0;
   const isPaid = payment?.status === "PAID";
-  const isRefunded = payment?.status === "REFUNDED";
 
-  const look = isPaid
-    ? LOOK.PAID
-    : isRefunded
-      ? LOOK.REFUNDED
-      : status === "REJECTED"
-        ? LOOK.NOT_DUE
-        : LOOK.UNPAID;
+  const look = isPaid ? LOOK.PAID : LOOK.PENDING;
   const Icon = look.icon;
 
   const billed = [
@@ -63,7 +44,6 @@ function ServiceFee({ request, userRole }: Props) {
     : null;
 
   const showBilling = isPaid && (billed || reference);
-  const showUnpaidNote = look === LOOK.UNPAID;
 
   return (
     <div className={cn("rounded-xl border p-4", look.box)}>
@@ -93,14 +73,6 @@ function ServiceFee({ request, userRole }: Props) {
         <p className="mt-3 border-t border-black/5 pt-3 text-xs leading-relaxed text-slate-500">
           {billed && <>{billed}. </>}
           {reference && <>Ref: {reference}</>}
-        </p>
-      )}
-
-      {showUnpaidNote && (
-        <p className="mt-3 border-t border-black/5 pt-3 text-xs leading-relaxed text-slate-600">
-          {userRole === "CITIZEN"
-            ? "Use Pay Now above to complete payment. Staff can be assigned once the fee is paid."
-            : "Waiting for the citizen to pay. Staff can be assigned once the fee is paid."}
         </p>
       )}
     </div>

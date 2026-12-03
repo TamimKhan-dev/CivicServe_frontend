@@ -9,6 +9,7 @@ import {
   PlusCircle,
   ScrollText,
   Settings,
+  Users,
 } from "lucide-react";
 import type { UserRole } from "@/types";
 
@@ -36,6 +37,47 @@ const getAccount = (base: string): NavGroup => ({
     { label: "Profile & Settings", href: `${base}/profile`, icon: Settings },
   ],
 });
+
+const adminNav: NavGroup[] = [
+  {
+    label: "Administration",
+    items: [
+      {
+        label: "Overview",
+        href: "/admin",
+        icon: LayoutDashboard,
+      },
+      {
+        label: "All Requests",
+        href: "/admin/all-requests",
+        icon: Archive,
+      },
+      {
+        label: "Departments",
+        href: "/admin/departments",
+        icon: Building2,
+      },
+      {
+        label: "Audit Logs",
+        href: "/admin/audit-logs",
+        icon: ScrollText,
+      },
+    ],
+  },
+];
+
+const superAdminNav: NavGroup[] = [
+  {
+    label: "Platform Management",
+    items: [
+      {
+        label: "User Management",
+        href: "/admin/users",
+        icon: Users,
+      },
+    ],
+  },
+];
 
 export const NAV_BY_ROLE: Record<UserRole, NavGroup[]> = {
   CITIZEN: [
@@ -80,38 +122,14 @@ export const NAV_BY_ROLE: Record<UserRole, NavGroup[]> = {
     },
     getAccount("/staff"),
   ],
-  ADMIN: [
-    {
-      label: "Administration",
-      items: [
-        {
-          label: "Overview",
-          href: "/admin",
-          icon: LayoutDashboard,
-        },
-        {
-          label: "All Requests",
-          href: "/admin/all-requests",
-          icon: Archive,
-        },
-        {
-          label: "Departments",
-          href: "/admin/departments",
-          icon: Building2,
-        },
-        {
-          label: "Audit Logs",
-          href: "/admin/audit-logs",
-          icon: ScrollText,
-        },
-      ],
-    },
-    getAccount("/admin"),
-  ],
+  ADMIN: [...adminNav, getAccount("/admin")],
+
+  SUPER_ADMIN: [...adminNav, ...superAdminNav, getAccount("/admin")],
 };
 
 export const ROLE_LABEL: Record<UserRole, string> = {
   CITIZEN: "Verified Citizen",
   STAFF: "Staff Member",
   ADMIN: "Administrator",
+  SUPER_ADMIN: "Super Administrator",
 };

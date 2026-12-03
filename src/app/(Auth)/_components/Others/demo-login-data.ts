@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Briefcase, Shield, User } from "lucide-react";
+import { Briefcase, Shield, ShieldCheck, User } from "lucide-react";
 import type { UserRole } from "@/types";
 
 type DemoOption = {
@@ -14,6 +14,16 @@ type DemoOption = {
 };
 
 export const OPTIONS: DemoOption[] = [
+  {
+    role: "SUPER_ADMIN",
+    title: "Super Admin Demo Login",
+    tag: "Tier 0",
+    subtitle: "Platform Management & Control",
+    icon: ShieldCheck,
+    iconClass: "bg-violet-700 text-white",
+    rowClass: "border-violet-200 bg-violet-50/60 hover:bg-violet-50",
+    tagClass: "bg-violet-100 text-violet-700",
+  },
   {
     role: "ADMIN",
     title: "Admin Demo Login",

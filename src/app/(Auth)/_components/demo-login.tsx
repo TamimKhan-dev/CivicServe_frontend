@@ -9,6 +9,10 @@ import { OPTIONS } from "./Others/demo-login-data";
 
 const DEMO_CREDENTIALS: Record<UserRole, { email: string; password: string }> =
   {
+    SUPER_ADMIN: {
+      email: "testersuperadmin@gmail.com",
+      password: "Tester@superAdmin12345",
+    },
     ADMIN: { email: "testeradmin@gmail.com", password: "Tester@admin12345" },
     STAFF: { email: "testerstaff@gmail.com", password: "Tester@staff12345" },
     CITIZEN: {

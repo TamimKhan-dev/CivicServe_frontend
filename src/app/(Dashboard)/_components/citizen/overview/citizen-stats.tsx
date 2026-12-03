@@ -3,12 +3,11 @@
 import { CheckCircle2, ClipboardList, Clock, RefreshCw } from "lucide-react";
 import { useCitizenStats } from "@/hooks/dashboard/useStats";
 import type { StatItem } from "@/types";
-import type { CitizenStatsData } from "@/types/dashboard";
 import { StatsGrid } from "../../common/stats/stats-grid";
 
 export default function CitizenStats() {
   const { data, isPending } = useCitizenStats();
-  const stats: CitizenStatsData = data?.data;
+  const stats = data?.data;
 
   const items: StatItem[] = [
     {

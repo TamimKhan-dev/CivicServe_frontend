@@ -1,4 +1,4 @@
-export type UserRole = "ADMIN" | "STAFF" | "CITIZEN";
+export type UserRole = "SUPER_ADMIN" | "ADMIN" | "STAFF" | "CITIZEN";
 
 export type ProfileData = {
   id: string;

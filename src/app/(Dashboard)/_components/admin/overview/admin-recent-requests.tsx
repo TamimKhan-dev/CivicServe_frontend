@@ -1,7 +1,6 @@
 "use client";
 
 import { useAdminRecentRequests } from "@/hooks/dashboard/admin/useAdminHooks";
-import type { RequestDetails } from "@/types";
 import {
   RequestListSkeleton,
   RequestRowsSkeleton,
@@ -18,7 +17,7 @@ const PAGE_SIZE = 5;
 
 export function AdminRecentRequests() {
   const { data, isPending } = useAdminRecentRequests();
-  const requests: RequestDetails[] = data?.data?.requests ?? [];
+  const requests = data?.data?.requests ?? [];
 
   return (
     <DataTable

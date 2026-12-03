@@ -2,7 +2,7 @@
 
 import { useSingleRequest } from "@/hooks/requests/useRequests";
 import { useAuth } from "@/providers/auth.provider";
-import type { UserRole } from "@/types";
+import type { RequestDetails, UserRole } from "@/types";
 import { RequestAssignmentCard } from "./request-assigned-card";
 import { RequestStatusCard } from "./request-details-card";
 import { RequestHeader } from "./request-details-header";
@@ -16,10 +16,11 @@ export function RequestDetailsPage({ id }: { id: string }) {
   const { user: me, isLoggedIn } = useAuth();
   const userRole: UserRole | undefined = me?.role;
   const { data, isPending } = useSingleRequest(id, isLoggedIn);
-  const request = data?.data ?? {};
-  const images = request.imageUrl ? [request.imageUrl] : [];
+  const request = (data?.data ?? {}) as RequestDetails;
+  const images = request?.imageUrl ? [request.imageUrl] : [];
 
   const dashboardRoute: Record<UserRole, string> = {
+    SUPER_ADMIN: "/admin/all-requests",
     ADMIN: "/admin/all-requests",
     CITIZEN: "/citizen/my-requests",
     STAFF: "/staff/assigned-requests",

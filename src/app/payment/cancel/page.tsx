@@ -16,6 +16,7 @@ import { CopyIdButton } from "@/components/shared/copy-id-button";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useSingleRequest } from "@/hooks/requests/useRequests";
+import type { RequestDetails } from "@/types";
 import { ReceiptRow } from "../_components/payment-receipt-details";
 
 const labelClass = "text-xs font-bold text-slate-700";
@@ -23,7 +24,7 @@ const labelClass = "text-xs font-bold text-slate-700";
 export default function PaymentCancel() {
   const requestId = useSearchParams().get("requestId");
   const { data, isPending } = useSingleRequest(requestId as string, true);
-  const payment = data?.data ?? {};
+  const payment = (data?.data ?? {}) as RequestDetails;
 
   return (
     <main className="flex min-h-dvh items-center justify-center bg-slate-50 p-4 sm:p-6">

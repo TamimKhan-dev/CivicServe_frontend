@@ -1,27 +1,38 @@
 import apiClient from "@/lib/apiClient";
 import type {
+  Category,
   CreateRequestPayload,
   CreateRequestResponse,
   Department,
+  ProfileData,
   QueryParams,
+  RequestDetails,
+  RequestPayment,
+  RequestsResponse,
   Service,
 } from "@/types";
-import type { ApiList } from "@/types/shared/common.types";
+import type { ApiList, ApiResponse } from "@/types/shared/common.types";
 
 export function myRecentRequests() {
-  return apiClient(`/api/v1/request/my-requests?sortOrder=desc&limit=4`);
+  return apiClient<RequestsResponse>(
+    `/api/v1/request/my-requests?sortOrder=desc&limit=4`,
+  );
 }
 
 export function adminRecentRequests() {
-  return apiClient(`/api/v1/request/all-requests?sortOrder=desc&limit=4`);
+  return apiClient<RequestsResponse>(
+    `/api/v1/request/all-requests?sortOrder=desc&limit=4`,
+  );
 }
 
 export function getRecentAssignedTasks() {
-  return apiClient(`/api/v1/request/all-requests?sortOrder=desc&limit=4`);
+  return apiClient<RequestsResponse>(
+    `/api/v1/request/all-requests?sortOrder=desc&limit=4`,
+  );
 }
 
 export function allCategories() {
-  return apiClient(`/api/v1/category/all-categories`);
+  return apiClient<ApiResponse<Category[]>>(`/api/v1/category/all-categories`);
 }
 
 export function myRequests(query: QueryParams) {
@@ -33,7 +44,9 @@ export function myRequests(query: QueryParams) {
     }
   });
 
-  return apiClient(`/api/v1/request/my-requests?${params.toString()}`);
+  return apiClient<RequestsResponse>(
+    `/api/v1/request/my-requests?${params.toString()}`,
+  );
 }
 
 export function allDepartments() {
@@ -62,17 +75,22 @@ export function uploadRequestImage(requestId: string, file: File) {
 }
 
 export function createCheckoutSession(requestId: string) {
-  return apiClient(`/api/v1/payments/checkout/${requestId}`, {
-    method: "POST",
-  });
+  return apiClient<ApiResponse<{ paymentUrl: string }>>(
+    `/api/v1/payments/checkout/${requestId}`,
+    {
+      method: "POST",
+    },
+  );
 }
 
 export function getPaymentDetails(sessionId: string) {
-  return apiClient(`/api/v1/payments/session/${sessionId}`);
+  return apiClient<ApiResponse<RequestPayment>>(
+    `/api/v1/payments/session/${sessionId}`,
+  );
 }
 
 export function getSingleRequest(requestId: string) {
-  return apiClient(`/api/v1/request/${requestId}`);
+  return apiClient<ApiResponse<RequestDetails>>(`/api/v1/request/${requestId}`);
 }
 
 export function allRequests(query: QueryParams) {
@@ -84,7 +102,9 @@ export function allRequests(query: QueryParams) {
     }
   });
 
-  return apiClient(`/api/v1/request/all-requests?${params.toString()}`);
+  return apiClient<RequestsResponse>(
+    `/api/v1/request/all-requests?${params.toString()}`,
+  );
 }
 
 export function updateRequestStatus({
@@ -101,7 +121,7 @@ export function updateRequestStatus({
 }
 
 export function fetchAllStaffs() {
-  return apiClient("/api/v1/user/staffs");
+  return apiClient<ApiResponse<ProfileData[]>>("/api/v1/user/staffs");
 }
 
 export function assignStaff(payload: { requestId: string; staffId: string }) {

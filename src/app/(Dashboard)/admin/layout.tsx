@@ -8,7 +8,7 @@ export default function AdminDashboardLayout({
   children: ReactNode;
 }) {
   return (
-    <RoleGuard roles={["ADMIN"]}>
+    <RoleGuard roles={["ADMIN", "SUPER_ADMIN"]}>
       <DashboardShell>{children}</DashboardShell>
     </RoleGuard>
   );

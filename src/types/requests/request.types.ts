@@ -1,11 +1,6 @@
 export type RequestType = "COMPLAINT_REQUEST" | "SERVICE_REQUEST";
 export type StepStatus = "done" | "active" | "pending";
-export type PaymentStatus =
-  | "PENDING"
-  | "PAID"
-  | "FAILED"
-  | "CANCELLED"
-  | "REFUNDED";
+export type PaymentStatus = "PENDING" | "PAID";
 
 export type RequestStatus =
   | "SUBMITTED"
@@ -89,6 +84,7 @@ export type Category = {
   isActive: boolean;
   createdAt: string;
   updatedAt: string;
+  departmentId: string;
 };
 
 export type RequestCategory = {

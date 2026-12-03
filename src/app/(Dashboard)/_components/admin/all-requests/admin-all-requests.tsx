@@ -35,8 +35,8 @@ export default function AdminAllRequest() {
     sort: values.sortOrder === "asc" ? "oldest" : "newest",
   };
 
-  const { data: categoryRes, isPending: isCategoryPending } = useCategories();
-  const categories: Category[] = categoryRes?.data ?? [];
+  const { data: category, isPending: isCategoryPending } = useCategories();
+  const categories: Category[] = category?.data ?? [];
   const categoryOptions = categories
     .filter((c) => c.isActive)
     .map((c) => ({ value: c.id, label: c.name }));
@@ -71,9 +71,11 @@ export default function AdminAllRequest() {
       });
     }
   };
+
   return (
     <>
       {/* Request filters bar */}
+
       {isCategoryPending ? (
         <RequestFiltersSkeleton />
       ) : (

@@ -49,7 +49,6 @@ export const staffTableColumns: DataTableColumn<RequestDetails>[] = [
     cell: (r) => (
       <div className="flex flex-col items-start gap-1.5">
         <StatusBadge status={r.status} />
-        {/* {isService(r) && <PaymentBadge status={r.payment?.status} />} */}
       </div>
     ),
   },

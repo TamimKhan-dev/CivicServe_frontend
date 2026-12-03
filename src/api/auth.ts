@@ -8,35 +8,29 @@ import type {
 } from "@/types";
 
 export function userLogin(payload: UserLoginPayload) {
-  return apiClient(
-    `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/v1/auth/credential-login`,
-    { method: "POST", body: payload },
-  );
+  return apiClient("/api/v1/auth/credential-login", {
+    method: "POST",
+    body: payload,
+  });
 }
 
 export function registerUser(payload: UserRegisterPayload) {
-  return apiClient(
-    `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/v1/auth/register`,
-    { method: "POST", body: payload },
-  );
+  return apiClient("/api/v1/auth/register", { method: "POST", body: payload });
 }
 
 export function verifyOtp(payload: OtpVerificationPayload) {
-  return apiClient(
-    `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/v1/auth/verify-email`,
-    { method: "POST", body: payload },
-  );
+  return apiClient("/api/v1/auth/verify-email", {
+    method: "POST",
+    body: payload,
+  });
 }
 
-export async function getMe(): Promise<GetMeResponse> {
+export async function getMe() {
   return apiClient<GetMeResponse>("/api/v1/auth/get-me");
 }
 
 export function logout() {
-  return apiClient(
-    `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/v1/auth/logout`,
-    { method: "POST" },
-  );
+  return apiClient("/api/v1/auth/logout", { method: "POST" });
 }
 
 export function updateUserProfile({

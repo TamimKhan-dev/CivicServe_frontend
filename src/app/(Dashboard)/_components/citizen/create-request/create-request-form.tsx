@@ -24,7 +24,7 @@ import {
   useServices,
 } from "@/hooks/requests/useRequests";
 import { getErrorMessage } from "@/lib/getErrorMessage";
-import type { CreateRequestPayload, RequestCategory } from "@/types";
+import type { CreateRequestPayload } from "@/types";
 import type { CreateRequestValues } from "@/validations/request.validation";
 import {
   createRequestSchema,
@@ -44,9 +44,7 @@ export default function CreateRequestForm() {
   const { data: departmentRes } = useDepartments();
   const { data: serviceRes, isPending: servicesPending } = useServices();
 
-  const categories = ((categoryRes?.data ?? []) as RequestCategory[]).filter(
-    (c) => c.isActive,
-  );
+  const categories = (categoryRes?.data ?? []).filter((c) => c.isActive);
   const departments = departmentRes?.data ?? [];
   const services = (serviceRes?.data ?? []).filter((s) => s.isActive);
 

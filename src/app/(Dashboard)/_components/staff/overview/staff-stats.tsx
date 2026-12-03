@@ -3,12 +3,11 @@
 import { CheckCircle2, ClipboardList, Clock, RefreshCw } from "lucide-react";
 import { useStaffStats } from "@/hooks/dashboard/useStats";
 import type { StatItem } from "@/types";
-import type { StaffStatsData } from "@/types/dashboard";
 import { StatsGrid } from "../../common/stats/stats-grid";
 
 export function StaffStats() {
   const { data, isPending } = useStaffStats();
-  const staffStats: StaffStatsData = data?.data;
+  const staffStats = data?.data;
 
   const items: StatItem[] = [
     {

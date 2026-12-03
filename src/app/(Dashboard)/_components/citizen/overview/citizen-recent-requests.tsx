@@ -1,7 +1,6 @@
 "use client";
 
 import { useCitizenRecentRequests } from "@/hooks/dashboard/citizen/useCitizenHooks";
-import type { RequestDetails } from "@/types";
 import DataTable from "../../common/data-table/data-table";
 import { EmptyState } from "../../common/data-table/table-empty-state";
 import { TableRowActions } from "../../common/data-table/table-row-actions";
@@ -15,7 +14,7 @@ const PAGE_SIZE = 5;
 
 export function CitizenRecentRequests() {
   const { data, isPending } = useCitizenRecentRequests();
-  const requests: RequestDetails[] = data?.data?.requests ?? [];
+  const requests = data?.data?.requests ?? [];
 
   return (
     <DataTable

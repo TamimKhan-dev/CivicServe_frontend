@@ -47,6 +47,7 @@ export function Navbar() {
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   const dashboardRoute: Record<UserRole, string> = {
+    SUPER_ADMIN: "/admin",
     ADMIN: "/admin",
     CITIZEN: "/citizen",
     STAFF: "/staff",

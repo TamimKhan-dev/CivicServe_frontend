@@ -1,4 +1,5 @@
-import type { RequestType } from "./request.types";
+import type { PaginatedResponse } from "../shared";
+import type { RequestDetails, RequestType } from "./request.types";
 
 export type QueryParams = {
   page: number;
@@ -23,3 +24,5 @@ export type CreateRequestPayload = {
 export type CreateRequestResponse = {
   data: { id: string };
 };
+
+export type RequestsResponse = PaginatedResponse<RequestDetails, "requests">;

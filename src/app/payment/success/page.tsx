@@ -14,13 +14,14 @@ import SpinnerCustom from "@/app/loading";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { usePaymentDetails } from "@/hooks/dashboard/citizen/useCitizenHooks";
+import type { RequestPayment } from "@/types";
 import { PaymentReceiptDetails } from "../_components/payment-receipt-details";
 
 export default function PaymentSuccess() {
   const searchParams = useSearchParams();
   const sessionId = searchParams.get("session_id");
   const { data, isPending } = usePaymentDetails(sessionId as string);
-  const receipt = data?.data ?? {};
+  const receipt = (data?.data ?? {}) as RequestPayment;
 
   return (
     <main className="flex min-h-dvh items-center justify-center bg-slate-50 p-4 sm:p-6">
