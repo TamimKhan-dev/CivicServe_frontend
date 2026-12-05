@@ -1,5 +1,6 @@
 "use client";
 
+import { useQueryClient } from "@tanstack/react-query";
 import { cn } from "cn";
 import { ArrowRight, CreditCard, Loader2 } from "lucide-react";
 import Link from "next/link";
@@ -24,6 +25,7 @@ export function TableRowActions({
   detailsHref,
   className,
 }: Props) {
+  const queryClient = useQueryClient();
   const { mutate: pay, isPending: isPaying } = useCreatePayment();
   const { mutate: updateStatus, isPending: isUpdating } =
     useUpdateRequestStatus();
@@ -51,6 +53,10 @@ export function TableRowActions({
               { requestId: request.id, status: staffAction.next },
               {
                 onSuccess: () => {
+                  queryClient.invalidateQueries({ queryKey: ["all-requests"] });
+                  queryClient.invalidateQueries({
+                    queryKey: ["recent-assigned-tasks"],
+                  });
                   toast.success(
                     staffAction.next === "RESOLVED"
                       ? "Request resolved"

@@ -1,5 +1,6 @@
 "use client";
 
+import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -39,6 +40,7 @@ const initials = (name: string) =>
     .toUpperCase();
 
 export function AssignStaffDialog({ requestId }: { requestId: string }) {
+  const queryClient = useQueryClient();
   const [open, setOpen] = useState(false);
   const [staffId, setStaffId] = useState("");
 
@@ -57,6 +59,10 @@ export function AssignStaffDialog({ requestId }: { requestId: string }) {
       { requestId, staffId },
       {
         onSuccess: () => {
+          queryClient.invalidateQueries({ queryKey: ["all-requests"] });
+          queryClient.invalidateQueries({
+            queryKey: ["admin-recent-requests"],
+          });
           toast.success("Staff assigned");
           handleOpenChange(false);
         },

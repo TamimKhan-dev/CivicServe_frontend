@@ -23,7 +23,7 @@ const LOOK = {
 
 type Props = { request: RequestDetails; userRole?: UserRole };
 
-function ServiceFee({ request, userRole }: Props) {
+function ServiceFee({ request }: Props) {
   const { service, payment } = request;
   const amount = payment?.amount ?? service?.fee ?? 0;
   const isPaid = payment?.status === "PAID";

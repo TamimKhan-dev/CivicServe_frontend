@@ -11,7 +11,7 @@ import { DashboardSidebar } from "./dashboard-sidebar";
 export function DashboardShell({ children }: { children: ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { mutate: logout } = useLogout();
-  const { user } = useAuth();
+  const { user, clearSession } = useAuth();
 
   return (
     <div className="flex min-h-dvh bg-slate-50">
@@ -19,7 +19,10 @@ export function DashboardShell({ children }: { children: ReactNode }) {
       <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 border-r bg-white lg:block">
         <DashboardSidebar
           user={user as ProfileData}
-          onLogout={() => logout()}
+          onLogout={() => {
+            logout();
+            clearSession();
+          }}
         />
       </aside>
 
