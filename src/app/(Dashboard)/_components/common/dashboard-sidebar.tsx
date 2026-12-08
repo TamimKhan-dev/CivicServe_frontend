@@ -23,10 +23,13 @@ export function DashboardSidebar({
 
   const rootHref = `/${user.role.toLowerCase()}`;
 
-  const isActive = (href: string) =>
-    href === rootHref
-      ? pathname === href
-      : pathname === href || pathname.startsWith(`${href}/`);
+  const isActive = (href: string) => {
+    if (href === rootHref || href === "/admin") {
+      return pathname === href;
+    }
+
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
 
   return (
     <div className="flex h-full flex-col">
@@ -76,7 +79,7 @@ export function DashboardSidebar({
       <div className="p-3">
         <div className="flex items-center gap-3 rounded-xl border bg-white p-3 shadow-sm">
           <Avatar className="size-10 shrink-0">
-            <AvatarImage src={user.image ?? undefined} alt={user.name} />
+            <AvatarImage src={user.profileImage ?? undefined} alt={user.name} />
             <AvatarFallback className="bg-blue-700 text-white">
               <User className="size-5" aria-hidden />
             </AvatarFallback>

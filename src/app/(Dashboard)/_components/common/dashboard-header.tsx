@@ -113,7 +113,7 @@ export function DashboardHeader({
           className="flex shrink-0 items-center gap-2 rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           <Avatar className="size-9">
-            <AvatarImage src={user.image ?? undefined} alt={user.name} />
+            <AvatarImage src={user.profileImage ?? undefined} alt={user.name} />
             <AvatarFallback className="bg-blue-700 text-white">
               <User className="size-4" aria-hidden />
             </AvatarFallback>

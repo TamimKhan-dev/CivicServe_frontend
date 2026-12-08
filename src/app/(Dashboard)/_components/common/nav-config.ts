@@ -16,7 +16,7 @@ import type { UserRole } from "@/types";
 export type DashboardUser = {
   name: string;
   email?: string;
-  image?: string | null;
+  profileImage?: string | null;
   role: UserRole;
 };
 
