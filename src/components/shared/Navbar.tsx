@@ -35,6 +35,13 @@ const NAV_LINKS = [
   { label: "About Us", href: "/about" },
 ];
 
+export const dashboardRoute: Record<UserRole, string> = {
+  SUPER_ADMIN: "/admin",
+  ADMIN: "/admin",
+  CITIZEN: "/citizen",
+  STAFF: "/staff",
+};
+
 export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -45,13 +52,6 @@ export function Navbar() {
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
-
-  const dashboardRoute: Record<UserRole, string> = {
-    SUPER_ADMIN: "/admin",
-    ADMIN: "/admin",
-    CITIZEN: "/citizen",
-    STAFF: "/staff",
-  };
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/10 backdrop-blur supports-backdrop-filter:bg-background/80">
